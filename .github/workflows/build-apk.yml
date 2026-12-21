@@ -12,15 +12,12 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: android-actions/setup-android@v3
-      - name: Create Gradle wrapper if missing
-        run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.7
-          fi
-          chmod +x ./gradlew
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.7"
       - name: Assemble debug APK
-        run: ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v7
         with:
           name: sgf-kifu-printer-apk
           path: app/build/outputs/apk/debug/app-debug.apk
